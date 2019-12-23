@@ -44,37 +44,6 @@ Invokes can have the following fields.<br>
 "outputProperty": This optional string field is the name of the field where output property value is to be saved. Defaults to "exec.out".<br>
 "hideWindow": This optional boolean field indicates whether to hide the executable window. Defaults to false. Don't hide windows for interactive executables with "waitForExit" option set to true as there might not be a way to unblock invoker until you kill the command's process manually.<br>
 <br>
-
-```json
-{
-    "name": "String depicting the name of the invoke. This must be unique.",
-    "description": "String depicting the description of the invoke.",
-    "hotkeyString": "The hotkey combination in string format to invoke this command. If hotkey field is also provided this is ignored. Keep in mind that hotkeyString /hotkey field should use a unique hotkey combination. Hotkeys are enabled by clicking on enable hotkeys in the UI.",
-    "hotkey":
-    {
-        "key":"key code of the hotkey",
-        "modifier": "modifier bitmap for the hotkey bit 1 is for ALT key, 2 for CTRL, 3 for SHIFT and 4 for WIN"
-    },
-    "enableButton": true, //Indicates whether a button should be displayed in the UI for this invoke. By default false. All commands are added to the invokes combo box so even if a button is not added for an invoke, it can be invoked via selecting the command from combo box and clicking execute or by using the hotkey directly.
-    "commands": [ //Invoke has an array of command objects to be invoked. Command object schema is documented below
-        {
-            "type": "This field as a string and can be one among exec(executable), reloadSettings(reloads Invoker settings), toggleShowInvokerWindow(toggles Invoker's visibility) and info(to display some comments to the user",
-            "comments": "This string field is displayed as the message if type is info",
-            "path": "This string field is the path of the executable if type is exec",            
-            "args": [
-                "This string array is the list of arguments to be passed to the executable.",
-                "Can be an empty array."
-            ],
-            "shell": false, //This optional boolean field indicates if executable is to be invoked from the OS shell. Defaults to false.
-            "env": {}, //This optional map(string to string) field maps environment variables to be set for the executable.
-            "waitForExit": false, //This optional boolean field indicates whether to wait for command to complete. Default is false.
-            "saveOutput": false , //This optional boolean field indicates whether to save the output to an output variable for further use. Using this option makes Invoker wait for command regardless of value of waitForExit field.
-            "outputProperty": "This optional string field is the name of the field where output property value is to be saved. Defaults to exec.out",
-            "hideWindow": false //This optional boolean field indicates whether to hide the executable window. Defaults to false. Don't hide windows for interactive executables with waitForExit option set to true as there might not be a way to unblock invoker until you kill the command's process manually.
-        }
-    ]
-}
-```
 Examples: "InvokerSettings.json" configuration file serves as the example for configuration.<br>
 ## Creating an environment file:
 Say your environment name is "newhost", create a file "newhost.env.json" under %USERPROFILE%\.invoker\ and copy contents from an existing environment settings file like "default.env.json" or type the new environment name in the environment combo box in the UI and click on + button next to it.<br>
