@@ -45,3 +45,47 @@ Invokes can have the following fields.<br>
 "hideWindow": This optional boolean field indicates whether to hide the executable window. Defaults to false. Don't hide windows for interactive executables with "waitForExit" option set to true as there might not be a way to unblock invoker until you kill the command's process manually.<br>
 <br>
 Examples: "InvokerSettings.json" configuration file serves as the example for configuration.<br>
+## Creating an environment file:
+Say your environment name is "newhost", create a file "newhost.env.json" under %USERPROFILE%\.invoker\ and copy contents from an existing environment settings file like "default.env.json" or type the new environment name in the environment combo box in the UI and click on + button next to it.<br>
+<bra>
+## Launching a product specific URL using Invoker
+Lets say your product has an administrative console running on port 8080 and has the URL suffix /admin/index eg "https://<hostIP>:8080/admin/index"
+You can define these in the environment's properties section with property name as you choose.<br>
+_{_<br>
+	_"properties": {_<br>
+		_"host.IP": "192.168.0.1",_<br>
+                _..._<br>
+          _}_<br>
+        _"invokes": [_<br>
+        _..._<br>
+        _]_<br>
+_}_<br>
+Define an invoke called "Launch Admin console" as follows in InvokerSettings.json. Lets say we also need to associate the hotkey combination Control+ Shift+ A to invoke admin console for an environment.<br>
+
+_{_<br>
+	_"properties": {_<br>
+		_"host.IP": "192.168.0.1",_<br>
+                _"adminConsole.port": "8080",_<br>
+                _..._<br>
+          _}_<br>
+        _"invokes": [_<br>
+             _{_<br>
+                 _"name": "Admin Console",_<br>
+                 _"description": "Opens Admin console for the environment",_<br>
+                 _"hotkeyString": "CTRL+SHIFT+A",_<br>
+                 _"enableButton": true,_<br>
+                 _"commands": [_<br>
+                 _{_<br>
+                 _"type": "exec",_<br>
+                 _"path": "${chrome.path}",_<br>
+                 _"args": [_<br>
+                 	_"--ignore-certificate-errors",_<br>
+                 	_"https://${host.IP}:${adminConsole.port}/admin/index"_<br>
+                 _],_<br>
+                 _"shell": false,_<br>
+                 _"env": {},_<br>
+                 _"waitForExit": false_<br>
+             _}_<br>
+        _]_<br>
+_}_<br>
+
