@@ -89,5 +89,5 @@ Define an invoke called "Launch Admin console" as follows in InvokerSettings.jso
     ]
 }
 ```
-Note that the property value "host.IP" is sourced from environment's setting file in the above example.
-
+Note that the property value "host.IP" is sourced from environment's setting file in the above example.<br>
+Now to launch admin console for your environment/host, click on Launch Admin Console button in the UI or select the Launch Admin Console command in the command select and click on execute or simply enable hotkeys from UI and click CTRL+SHIFT+A to launch admin console. Note that the hotkeys are global and work even if Invoker is running in the background. Changing environment also does not need Invoker to be visible and can be done from the Tray icon.
