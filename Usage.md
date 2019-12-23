@@ -1,47 +1,47 @@
 # Configuration
-Invoker uses JSON file format for configuration. Settings directory is %USERPROFILE%\.invoker\. There are global settings stored in InvokerSettings.json and env specific settings in json files with extension .env.json. Out of box there is a default.env.json present. These files are copied from installation directory to user profile upon first use and not overwritten.
+Invoker uses JSON file format for configuration. Settings directory is %USERPROFILE%\.invoker\. There are global settings stored in InvokerSettings.json and env specific settings in json files with extension .env.json. Out of box there is a default.env.json present. These files are copied from installation directory to user profile upon first use and not overwritten.<br>
 
-Each settings JSON file (global or environment specific) has two primary fields "properties" and "invokes". Properties section stores the map(string to string) of properties. Invokes section is an array of invoke each defining set of commands to run when invoked.
+Each settings JSON file (global or environment specific) has two primary fields "properties" and "invokes". Properties section stores the map(string to string) of properties. Invokes section is an array of invoke each defining set of commands to run when invoked.<br>
 
 ## Properties
 Data for Invoker command can come from 4 sources, either property value defined in properties section of environment and global settings, environmental variables, variables from command execution output or special variables. Variables in invoke definitions are replaced with the properties and variables right before triggering/executing an invoke. Properties defined in environment's settings have higher priority over global settings' properties.
 
-Properties from the properties section can be used to define invokes using a ${<variable_name>} syntax. 
-Environment variables can be access using the syntax $env{<env_variable_name>}.
-Variables from execution output and special variables can be accessed using $var{<variable_name>} syntax.
+Properties from the properties section can be used to define invokes using a ${<variable_name>} syntax.<br>
+Environment variables can be access using the syntax $env{<env_variable_name>}.<br>
+Variables from execution output and special variables can be accessed using $var{<variable_name>} syntax.<br>
 
-Special variables available as of now are listed as follows
-"_invoker_general_properties_file" : replaced by the full path to the general settings file.
-"_invoker_environment_settings_file" : replaced by the full path of the current environment's settings file.
-"_specialChar_newLine" : replaced by newline character.
-"_specialChar_backspace" : replaced by bask-space character.
-"_specialChar_escape" : replaced by escape character.
+Special variables available as of now are listed as follows<br>
+"_invoker_general_properties_file" : replaced by the full path to the general settings file.<br>
+"_invoker_environment_settings_file" : replaced by the full path of the current environment's settings file.<br>
+"_specialChar_newLine" : replaced by newline character.<br>
+"_specialChar_backspace" : replaced by bask-space character.<br>
+"_specialChar_escape" : replaced by escape character.<br>
 
 ## Invokes
 Invoke defines what you want to be executed when invoked. Any invokes defined in the environment's configuration file will add to the list of invokes. Overriding global invokes (addressed by name) is not yet implemented and will cause Invoker to crash.
 
-Invokes can have the following fields.
-
-. name: String depicting the name of the invoke. This must be unique.
-
-. description: String depicting the description of the invoke.
-
-. hotkeyString (optional): The hotkey combination in string format to invoke this command. If hotkey field is also      provided this is ignored. Keep in mind that hotkeyString /hotkey field should use a unique hotkey combination. Hotkeys are enabled by clicking on enable hotkeys in the UI.
-
-. hotkey(optional): The hotkey object which has two integer fields named "key" and "modifier" indicated the key code and modifier combination for the hotkey. Refer Microsoft Windows reference on [key combinations and modifiers](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerhotkey).
-
-. enableButton (optional): boolean true of false indicating whether a button should be displayed in the UI for this invoke. By default false. All commands are added to the invokes combo box so even if a button is not added for an invoke, it can be invoked via selecting the command from combo box and clicking execute or by using the hotkey directly.
-
+Invokes can have the following fields.<br>
+<br>
+. name: String depicting the name of the invoke. This must be unique.<br>
+<br>
+. description: String depicting the description of the invoke.<br>
+<br>
+. hotkeyString (optional): The hotkey combination in string format to invoke this command. If hotkey field is also      provided this is ignored. Keep in mind that hotkeyString /hotkey field should use a unique hotkey combination. Hotkeys are enabled by clicking on enable hotkeys in the UI.<br>
+<br>
+. hotkey(optional): The hotkey object which has two integer fields named "key" and "modifier" indicated the key code and modifier combination for the hotkey. Refer Microsoft Windows reference on [key combinations and modifiers](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerhotkey).<br>
+<br>
+. enableButton (optional): boolean true of false indicating whether a button should be displayed in the UI for this invoke. By default false. All commands are added to the invokes combo box so even if a button is not added for an invoke, it can be invoked via selecting the command from combo box and clicking execute or by using the hotkey directly.<br>
+<br>
 . commands  Invoke is an array of command objects to be invoked. Command object schema is documented below
-"type": This field as a string and can be one among "exec" (executable),  "reloadSettings" (reloads Invoker settings) , "toggleShowInvokerWindow" (toggles Invoker's visibility) and "info" (to display some comments to the user.
-"comments": This string field is displayed as the message if type is "info".
-"path": This string field is the path of the executable if type is "exec".
-"args" : This string array is the list of arguments to be passed to the executable. Can be an empty array.
-"shell": This optional boolean field indicates if executable is to be invoked from the OS shell. Defaults to false.
-"env": This optional map(string to string) field maps environment variables to be set for the executable.
-"waitForExit": This optional boolean field indicates whether to wait for command to complete. Default is false.
-"saveOutput": This optional boolean field indicates whether to save the output to an output variable for further use. Using this option makes Invoker wait for command regardless of value of "waitForExit" field.
-"outputProperty": This optional string field is the name of the field where output property value is to be saved. Defaults to "exec.out".
-"hideWindow": This optional boolean field indicates whether to hide the executable window. Defaults to false. Don't hide windows for interactive executables with "waitForExit" option set to true as there might not be a way to unblock invoker until you kill the command's process manually.
-
-Examples: "InvokerSettings.json" configuration file serves as the example for configuration.
+"type": This field as a string and can be one among "exec" (executable),  "reloadSettings" (reloads Invoker settings) , "toggleShowInvokerWindow" (toggles Invoker's visibility) and "info" (to display some comments to the user.<br>
+"comments": This string field is displayed as the message if type is "info".<br>
+"path": This string field is the path of the executable if type is "exec".<br>
+"args" : This string array is the list of arguments to be passed to the executable. Can be an empty array.<br>
+"shell": This optional boolean field indicates if executable is to be invoked from the OS shell. Defaults to false.<br>
+"env": This optional map(string to string) field maps environment variables to be set for the executable.<br>
+"waitForExit": This optional boolean field indicates whether to wait for command to complete. Default is false.<br>
+"saveOutput": This optional boolean field indicates whether to save the output to an output variable for further use. Using this option makes Invoker wait for command regardless of value of "waitForExit" field.<br>
+"outputProperty": This optional string field is the name of the field where output property value is to be saved. Defaults to "exec.out".<br>
+"hideWindow": This optional boolean field indicates whether to hide the executable window. Defaults to false. Don't hide windows for interactive executables with "waitForExit" option set to true as there might not be a way to unblock invoker until you kill the command's process manually.<br>
+<br>
+Examples: "InvokerSettings.json" configuration file serves as the example for configuration.<br>
