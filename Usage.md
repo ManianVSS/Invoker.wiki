@@ -66,7 +66,8 @@ Define an invoke called "Launch Admin console" as follows in InvokerSettings.jso
 	"properties": {
 		"chrome.path": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe"                
 	},
-		"invokes": [	
+	"invokes": 
+	[	
 		{
 			"name": "Launch Admin Console",
 			"description": "Opens Admin console for the environment",
@@ -85,7 +86,7 @@ Define an invoke called "Launch Admin console" as follows in InvokerSettings.jso
 					"waitForExit": false
 				}
 			]
-		},
+		}
         ]
 }
 ```
