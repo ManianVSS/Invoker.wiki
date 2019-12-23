@@ -53,41 +53,40 @@ Lets say your product has an administrative console running on port 8080 and has
 You can define these in the environment's properties section with property name as you choose.<br>
 ```json
 {
-	"properties": {
-		"host.IP": "192.168.0.1",
-	},
-	"invokes": []
+    "properties": {
+        "host.IP": "192.168.0.1"
+    },
+    "invokes": []
 }
 ```
 Define an invoke called "Launch Admin console" as follows in InvokerSettings.json. Lets say we also need to associate the hotkey combination Control+ Shift+ A to invoke admin console for an environment.<br>
 
 ```json
 {
-	"properties": {
-		"chrome.path": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe"                
-	},
-	"invokes": 
-	[	
-		{
-			"name": "Launch Admin Console",
-			"description": "Opens Admin console for the environment",
-			"hotkeyString": "CTRL+SHIFT+A",
-			"enableButton": true,
-			"commands": [
-				{
-					"type": "exec",
-					"path": "${chrome.path}",
-					"args": [
-						"--ignore-certificate-errors",
-						"https://${host.IP}:${adminConsole.port}/admin/index"
-					],
-					"shell": false,
-					"env": {},
-					"waitForExit": false
-				}
-			]
-		}
-        ]
+    "properties": {
+        "chrome.path": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe"
+    },
+    "invokes": [
+        {
+            "name": "Launch Admin Console",
+            "description": "Opens Admin console for the environment",
+            "hotkeyString": "CTRL+SHIFT+A",
+            "enableButton": true,
+            "commands": [
+                {
+                    "type": "exec",
+                    "path": "${chrome.path}",
+                    "args": [
+                        "--ignore-certificate-errors",
+                        "https://${host.IP}:${adminConsole.port}/admin/index"
+                    ],
+                    "shell": false,
+                    "env": {},
+                    "waitForExit": false
+                }
+            ]
+        }
+    ]
 }
 ```
 Note that the property value "host.IP" is sourced from environment's setting file in the above example.
