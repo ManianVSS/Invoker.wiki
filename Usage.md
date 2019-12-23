@@ -55,36 +55,39 @@ You can define these in the environment's properties section with property name 
 {
 	"properties": {
 		"host.IP": "192.168.0.1",
-	}
+	},
 	"invokes": []
 }
 ```
 Define an invoke called "Launch Admin console" as follows in InvokerSettings.json. Lets say we also need to associate the hotkey combination Control+ Shift+ A to invoke admin console for an environment.<br>
 
-_{_<br>
-	_"properties": {_<br>
-		_"host.IP": "192.168.0.1",_<br>
-                _"adminConsole.port": "8080",_<br>
-                _..._<br>
-          _}_<br>
-        _"invokes": [_<br>
-             _{_<br>
-                 _"name": "Admin Console",_<br>
-                 _"description": "Opens Admin console for the environment",_<br>
-                 _"hotkeyString": "CTRL+SHIFT+A",_<br>
-                 _"enableButton": true,_<br>
-                 _"commands": [_<br>
-                 _{_<br>
-                 _"type": "exec",_<br>
-                 _"path": "${chrome.path}",_<br>
-                 _"args": [_<br>
-                 	_"--ignore-certificate-errors",_<br>
-                 	_"https://${host.IP}:${adminConsole.port}/admin/index"_<br>
-                 _],_<br>
-                 _"shell": false,_<br>
-                 _"env": {},_<br>
-                 _"waitForExit": false_<br>
-             _}_<br>
-        _]_<br>
-_}_<br>
+```json
+{
+	"properties": {
+		"chrome.path": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe"                
+	},
+		"invokes": [	
+		{
+			"name": "Launch Admin Console",
+			"description": "Opens Admin console for the environment",
+			"hotkeyString": "CTRL+SHIFT+A",
+			"enableButton": true,
+			"commands": [
+				{
+					"type": "exec",
+					"path": "${chrome.path}",
+					"args": [
+						"--ignore-certificate-errors",
+						"https://${host.IP}:${adminConsole.port}/admin/index"
+					],
+					"shell": false,
+					"env": {},
+					"waitForExit": false
+				}
+			]
+		},
+        ]
+}
+```
+Note that the property value "host.IP" is sourced from environment's setting file in the above example.
 
