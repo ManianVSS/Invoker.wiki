@@ -79,7 +79,7 @@ Define an invoke called "Launch Admin console" as follows in InvokerSettings.jso
                     "path": "${chrome.path}",
                     "args": [
                         "--ignore-certificate-errors",
-                        "https://${host.IP}:${adminConsole.port}/admin/index"
+                        "https://${host.IP}:8080/admin/index"
                     ],
                     "shell": false,
                     "env": {},
