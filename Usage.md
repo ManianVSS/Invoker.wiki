@@ -51,15 +51,14 @@ Say your environment name is "newhost", create a file "newhost.env.json" under %
 ## Launching a product specific URL using Invoker
 Lets say your product has an administrative console running on port 8080 and has the URL suffix /admin/index eg "https://<hostIP>:8080/admin/index"
 You can define these in the environment's properties section with property name as you choose.<br>
-_{_<br>
-:_"properties": {_<br>
-::_"host.IP": "192.168.0.1",_<br>
-::_..._<br>
-:_}_<br>
-:_"invokes": [_<br>
-:_..._<br>
-:_]_<br>
-_}_<br>
+```json
+{
+	"properties": {
+		"host.IP": "192.168.0.1",
+	}
+	"invokes": []
+}
+```
 Define an invoke called "Launch Admin console" as follows in InvokerSettings.json. Lets say we also need to associate the hotkey combination Control+ Shift+ A to invoke admin console for an environment.<br>
 
 _{_<br>
